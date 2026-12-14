@@ -1,21 +1,13 @@
 __pycache__/
 *.py[cod]
-<<<<<<< HEAD
 db.sqlite3
 .env
-venv/
-.venv/
-staticfiles/
-media/
-=======
 venv/
 env/
 .venv/
-db.sqlite3
-.env
-.env.*
+.staticfiles/
 staticfiles/
 media/
 .vscode/
 .vs/
->>>>>>> 15bf726 (Initial website upload)
+backend/backup.json
