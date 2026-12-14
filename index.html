@@ -1,0 +1,651 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sri Bhoga Nanjundeshwara Swamy | Pooja Services</title>
+
+    <meta name="description" content="Traditional Pooja, Homam, Vratham and Astrology services in Bangalore by Shrayank Sharma.">
+    <meta name="keywords" content="Pooja Services Bangalore, Purohit Bangalore, Ganapathi Homam, Gruhapravesham, Satyanarayana Pooja, Vedic Rituals">
+    <meta name="author" content="Shrayank Sharma">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#6b1725">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sri Bhoga Nanjundeshwara Swamy Pooja Services">
+    <meta property="og:description" content="Book traditional Pooja, Homam and Vratham services in Bangalore with Shrayank Sharma.">
+    <meta property="og:locale" content="en_IN">
+
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="./manifest.json">
+
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .site-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+            .site-logo img {
+                width: 110px;
+                height: 110px;
+                object-fit: contain;
+                display: block;
+            }
+
+        .customer-account {
+            max-width: 650px;
+            margin: 24px auto;
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #d8bd7a;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        }
+
+            .customer-account input {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 7px 0 14px;
+            }
+
+            .customer-account button {
+                margin: 6px 6px 6px 0;
+                cursor: pointer;
+            }
+
+        #myBookingsPanel {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #d8bd7a;
+            border-radius: 12px;
+        }
+
+        .booking-history-item {
+            border: 1px solid #e4d5b5;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 12px 0;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        #accountNotice {
+            white-space: pre-line;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 18px 0;
+        }
+
+            .footer-links a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+                .footer-links a:hover {
+                    text-decoration: underline;
+                }
+
+        @media (max-width: 600px) {
+            .site-logo img {
+                width: 85px;
+                height: 85px;
+            }
+
+            .footer-links {
+                gap: 12px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <a href="#home" class="site-logo">
+            <img src="./logo.png"
+                 alt="Sri Bhoga Nanjundeshwara Swamy Pooja Services">
+        </a>
+
+        <nav>
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#services" data-i18n="navServices">Services</a>
+            <a href="#booking" data-i18n="navBooking">Book Pooja</a>
+            <a href="#customerAccount" data-account-i18n="navAccount">Account</a>
+            <a href="booking-status.html">Booking Status</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <select id="languageSelector" onchange="setLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+
+        <p data-i18n="mantra">ॐ NAMAH SHIVAYA</p>
+
+        <h1 data-i18n="heroTitle">
+            Sri Bhoga Nanjundeshwara Swamy Pooja Services
+        </h1>
+
+        <h3 data-i18n="heroSubtitle">Performed by Shrayank Sharma</h3>
+
+        <p data-i18n="heroDescription">
+            Traditional Vedic Rituals | Devotion | Divine Blessings
+        </p>
+
+        <a href="#services" class="btn" data-i18n="exploreServices">
+            Explore Our Services
+        </a>
+
+        <a href="#booking" class="btn" data-i18n="bookYourPooja">
+            Book Your Pooja
+        </a>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2 data-i18n="aboutTitle">About Me</h2>
+
+        <h3 data-i18n="purohitName">Shrayank Sharma – Purohit</h3>
+
+        <p data-i18n="aboutDescription">
+            I provide traditional Vedic pooja, homam and spiritual services
+            with devotion and dedication in Bangalore.
+        </p>
+
+        <p>
+            <strong data-i18n="serviceLocation">Service Location:</strong>
+            Bangalore
+        </p>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section id="services">
+
+        <h2 data-i18n="servicesTitle">Our Pooja Services</h2>
+
+        <div class="services-container">
+
+            <div class="service-card">
+                <h3 data-i18n="service1">Gruhapravesham</h3>
+                <p data-i18n="service1Desc">Housewarming Pooja and rituals.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service2">Ganapathi Homam</h3>
+                <p data-i18n="service2Desc">For removing obstacles and blessings.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service3">Satyanarayana Pooja</h3>
+                <p data-i18n="service3Desc">Traditional Satyanarayana Vratham.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service4">Namakaranam</h3>
+                <p data-i18n="service4Desc">Traditional naming ceremony.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service5">Navagraha Shanti</h3>
+                <p data-i18n="service5Desc">Navagraha Shanti rituals.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service6">Ayushya Homam</h3>
+                <p data-i18n="service6Desc">Prayers for health and long life.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service7">Sarpa Shanti</h3>
+                <p data-i18n="service7Desc">Traditional Sarpa Shanti rituals.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service8">Rudra Abhishekam</h3>
+                <p data-i18n="service8Desc">Lord Shiva Abhishekam.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service9">Vrathams</h3>
+                <p data-i18n="service9Desc">Gowri, Ganapathi and Varalakshmi Vrathams.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service10">Vastu Homam and Pooja</h3>
+                <p data-i18n="service10Desc">Traditional Vastu rituals.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service11">Astrology</h3>
+                <p data-i18n="service11Desc">Astrology consultation.</p>
+            </div>
+
+            <div class="service-card">
+                <h3 data-i18n="service12">Mrityunjaya Homam</h3>
+                <p data-i18n="service12Desc">Traditional Mrityunjaya Homam.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING -->
+    <section id="booking">
+
+        <h2 data-i18n="bookingTitle">Book Your Pooja</h2>
+
+        <p data-i18n="bookingDescription">
+            Fill in your details to submit your pooja booking.
+        </p>
+
+
+        <!-- CUSTOMER ACCOUNT -->
+        <div id="customerAccount" class="customer-account">
+
+            <div id="authForms">
+
+                <h3 id="authHeading" data-account-i18n="loginTitle">
+                    Customer Login
+                </h3>
+
+                <p data-account-i18n="loginPrompt">
+                    Login or create an account to book a pooja.
+                </p>
+
+                <button type="button" class="btn"
+                        id="showLoginButton"
+                        data-account-i18n="loginTab">
+                    Login
+                </button>
+
+                <button type="button" class="btn"
+                        id="showRegisterButton"
+                        data-account-i18n="registerTab">
+                    Create Account
+                </button>
+
+
+                <!-- LOGIN FORM -->
+                <form id="customerLoginForm">
+
+                    <label for="loginPhone" data-i18n="phoneLabel">
+                        Mobile Number *
+                    </label>
+
+                    <input type="tel"
+                           id="loginPhone"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           required
+                           placeholder="10-digit mobile number">
+
+                    <label for="loginPassword" data-account-i18n="passwordLabel">
+                        Password *
+                    </label>
+
+                    <input type="password"
+                           id="loginPassword"
+                           required
+                           minlength="8"
+                           autocomplete="current-password"
+                           placeholder="Enter password">
+
+                    <button type="submit" class="btn"
+                            data-account-i18n="loginButton">
+                        Login
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTRATION FORM -->
+                <form id="customerRegisterForm" hidden>
+
+                    <label for="registerName" data-i18n="nameLabel">
+                        Your Name *
+                    </label>
+
+                    <input type="text"
+                           id="registerName"
+                           maxlength="150"
+                           required
+                           autocomplete="name"
+                           placeholder="Enter your name">
+
+                    <label for="registerEmail" data-account-i18n="emailLabel">
+                        Email (Optional)
+                    </label>
+
+                    <input type="email"
+                           id="registerEmail"
+                           autocomplete="email"
+                           placeholder="Enter email">
+
+                    <label for="registerPhone" data-i18n="phoneLabel">
+                        Mobile Number *
+                    </label>
+
+                    <input type="tel"
+                           id="registerPhone"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           required
+                           autocomplete="tel"
+                           placeholder="10-digit mobile number">
+
+                    <label for="registerPassword" data-account-i18n="passwordLabel">
+                        Password *
+                    </label>
+
+                    <input type="password"
+                           id="registerPassword"
+                           minlength="8"
+                           required
+                           autocomplete="new-password"
+                           placeholder="At least 8 characters">
+
+                    <button type="submit" class="btn"
+                            data-account-i18n="registerButton">
+                        Create Account
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- CUSTOMER DASHBOARD -->
+            <div id="customerDashboard" hidden>
+
+                <h3>
+                    <span data-account-i18n="welcomeLabel">Welcome</span>,
+                    <span id="loggedInCustomerName"></span>
+                </h3>
+
+                <p>
+                    <span data-i18n="phoneLabel">Mobile Number</span>:
+                    <span id="loggedInCustomerPhone"></span>
+                </p>
+
+                <button type="button" class="btn"
+                        id="logoutButton"
+                        data-account-i18n="logoutButton">
+                    Logout
+                </button>
+
+                <button type="button" class="btn"
+                        id="refreshBookingsButton"
+                        data-account-i18n="refreshBookings">
+                    Refresh My Bookings
+                </button>
+
+            </div>
+
+            <p id="accountNotice" role="status" aria-live="polite"></p>
+
+        </div>
+
+
+        <!-- MY BOOKINGS -->
+        <div id="myBookingsPanel" hidden>
+
+            <h3 data-account-i18n="myBookingsTitle">
+                My Bookings
+            </h3>
+
+            <div id="myBookingsList" aria-live="polite"></div>
+
+        </div>
+
+
+        <!-- BOOKING FORM - LOGIN REQUIRED -->
+        <p id="bookingLoginNotice"
+           data-account-i18n="bookingLoginRequired">
+            Please login to access the booking form.
+        </p>
+
+        <form id="bookingForm" onsubmit="submitBooking(event)" hidden>
+
+            <label for="customerName" data-i18n="nameLabel">
+                Your Name *
+            </label>
+
+            <input type="text"
+                   id="customerName"
+                   required
+                   maxlength="150"
+                   placeholder="Enter your name">
+
+
+            <label for="customerPhone" data-i18n="phoneLabel">
+                Mobile Number *
+            </label>
+
+            <input type="tel"
+                   id="customerPhone"
+                   maxlength="10"
+                   pattern="[0-9]{10}"
+                   required
+                   placeholder="Enter 10-digit mobile number">
+
+
+            <label for="poojaService" data-i18n="serviceLabel">
+                Select Pooja *
+            </label>
+
+            <select id="poojaService" required>
+
+                <option value="" data-i18n="selectService">
+                    Select a service
+                </option>
+
+                <option value="Gruhapravesham">Gruhapravesham</option>
+                <option value="Ganapathi Homam">Ganapathi Homam</option>
+                <option value="Satyanarayana Pooja">Satyanarayana Pooja</option>
+                <option value="Namakaranam">Namakaranam</option>
+                <option value="Navagraha Shanti">Navagraha Shanti</option>
+                <option value="Ayushya Homam">Ayushya Homam</option>
+                <option value="Sarpa Shanti">Sarpa Shanti</option>
+                <option value="Rudra Abhishekam">Rudra Abhishekam</option>
+                <option value="Vrathams">Vrathams</option>
+                <option value="Vastu Homam and Pooja">Vastu Homam and Pooja</option>
+                <option value="Astrology">Astrology</option>
+                <option value="Mrityunjaya Homam">Mrityunjaya Homam</option>
+
+            </select>
+
+
+            <label for="poojaDate" data-i18n="dateLabel">
+                Preferred Date *
+            </label>
+
+            <input type="date"
+                   id="poojaDate"
+                   required>
+
+
+            <label data-i18n="timeLabel">
+                Preferred Pooja Time (Optional)
+            </label>
+
+            <div class="time-selection"
+                 style="display:flex; gap:10px; width:100%;">
+
+                <select id="poojaHour" aria-label="Select hour">
+                    <option value="" data-i18n="hourPlaceholder">Hour</option>
+                    <option value="1">01</option>
+                    <option value="2">02</option>
+                    <option value="3">03</option>
+                    <option value="4">04</option>
+                    <option value="5">05</option>
+                    <option value="6">06</option>
+                    <option value="7">07</option>
+                    <option value="8">08</option>
+                    <option value="9">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                </select>
+
+                <select id="poojaMinute" aria-label="Select minutes">
+                    <option value="" data-i18n="minutePlaceholder">Minutes</option>
+                </select>
+
+                <select id="poojaPeriod" aria-label="Select AM or PM">
+                    <option value="" data-i18n="periodPlaceholder">AM / PM</option>
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+
+            </div>
+
+
+            <label for="customerAddress" data-i18n="addressLabel">
+                Your Address in Bangalore *
+            </label>
+
+            <textarea id="customerAddress"
+                      required
+                      placeholder="Enter your complete address"></textarea>
+
+
+            <label for="requirements" data-i18n="requirementsLabel">
+                Additional Requirements
+            </label>
+
+            <textarea id="requirements"
+                      placeholder="Any additional details"></textarea>
+
+
+            <button type="submit" class="btn" data-i18n="submitBooking">
+                Submit Booking
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+        <h2 data-i18n="contactTitle">Contact Us</h2>
+
+        <p data-i18n="contactDescription">
+            For pooja enquiries and appointment details, contact us.
+        </p>
+
+        <p>
+            <strong data-i18n="purohitName">
+                Shrayank Sharma – Purohit
+            </strong>
+        </p>
+
+        <p>📍 Bangalore</p>
+
+        <p>📞 +91 91480 27836</p>
+
+        <button class="btn"
+                onclick="contactWhatsApp()"
+                data-i18n="whatsappButton">
+            Contact on WhatsApp
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © <span id="currentYear"></span>
+            Sri Bhoga Nanjundeshwara Swamy Pooja Services.
+        </p>
+
+        <p data-i18n="footerText">
+            All Rights Reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="./index.html">Home</a>
+            <a href="./privacy-policy.html">Privacy Policy</a>
+            <a href="./terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="https://wa.me/919148027836"
+               target="_blank"
+               rel="noopener noreferrer">WhatsApp</a>
+        </div>
+
+        <p>Designed by Shrayank Sharma</p>
+
+    </footer>
+
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+    <!-- PWA SERVICE WORKER REGISTRATION -->
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(function (registration) {
+                        console.log(
+                            "PWA service worker registered:",
+                            registration.scope
+                        );
+                    })
+                    .catch(function (error) {
+                        console.error(
+                            "PWA service worker registration failed:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>
