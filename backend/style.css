@@ -1,0 +1,617 @@
+﻿
+/* ==========================================
+   SRI BHOGA NANJUNDESHWARA SWAMY
+   PREMIUM RESPONSIVE WEBSITE
+   GOLD + MAROON + CREAM THEME
+   Developer: Shrayank Sharma
+========================================== */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Georgia, "Noto Serif Telugu", "Noto Serif Kannada", serif;
+    background: #fffaf0;
+    color: #321c18;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    width: 100%;
+    background: #481b20;
+    color: #d9b45b;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 3px solid #c69b43;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+    header h2 {
+        font-size: clamp(17px, 2vw, 24px);
+        line-height: 1.4;
+        color: #e7c36d;
+    }
+
+/* WEBSITE LOGO */
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+    .site-logo img {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+        display: block;
+    }
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+    nav a {
+        color: #fff5dc;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+        nav a:hover {
+            color: #e6bd63;
+        }
+
+/* LANGUAGE SELECTOR */
+
+#languageSelector {
+    padding: 9px 12px;
+    border: 1px solid #c69b43;
+    border-radius: 5px;
+    background: #fffaf0;
+    color: #481b20;
+    cursor: pointer;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+    min-height: 550px;
+    padding: 90px 8%;
+    text-align: center;
+    color: white;
+    background: linear-gradient( rgba(48, 15, 20, 0.92), rgba(48, 15, 20, 0.92) );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+    .hero > p:first-child {
+        color: #e3bd65;
+        letter-spacing: 4px;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 5vw, 58px);
+        max-width: 950px;
+        line-height: 1.3;
+        color: #e7c36d;
+        margin: 25px 0;
+        overflow-wrap: break-word;
+    }
+
+    .hero h3 {
+        color: #fff0d1;
+        font-size: clamp(18px, 2.5vw, 24px);
+        margin-bottom: 12px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        margin-bottom: 15px;
+        max-width: 800px;
+    }
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn {
+    display: inline-block;
+    background: #c69b43;
+    color: #321c18;
+    padding: 13px 28px;
+    margin: 10px 6px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    border: 1px solid #e5c16e;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    text-align: center;
+}
+
+    .btn:hover {
+        background: #f0d58e;
+        transform: translateY(-3px);
+    }
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
+
+section:not(.hero) {
+    padding: 75px 8%;
+    text-align: center;
+    width: 100%;
+}
+
+section h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    color: #6a2529;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+#about {
+    background: #fffaf0;
+}
+
+    #about h3 {
+        color: #63272b;
+        margin-bottom: 15px;
+    }
+
+    #about p {
+        max-width: 750px;
+        margin: 12px auto;
+        color: #66534a;
+        font-size: 17px;
+    }
+
+/* ==========================================
+   SERVICES SECTION
+========================================== */
+
+#services {
+    background: #f3e9d8;
+}
+
+.services-container,
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+    width: 100%;
+}
+
+.service-card {
+    background: #fffdf8;
+    padding: 30px 18px;
+    border: 1px solid #d4ad5b;
+    border-radius: 8px;
+    color: #63272b;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(60, 30, 20, 0.08);
+    transition: 0.3s;
+    overflow-wrap: break-word;
+}
+
+    .service-card h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .service-card p {
+        font-size: 14px;
+        font-weight: normal;
+        color: #66534a;
+    }
+
+    .service-card:hover {
+        background: #481b20;
+        color: #e7c36d;
+        transform: translateY(-5px);
+    }
+
+        .service-card:hover p {
+            color: #fff0d1;
+        }
+
+/* ==========================================
+   BOOKING SECTION
+========================================== */
+
+#booking {
+    background: #fffaf0;
+}
+
+    #booking > p {
+        color: #66534a;
+        margin-bottom: 25px;
+    }
+
+    #bookingForm,
+    #booking form {
+        width: 100%;
+        max-width: 650px;
+        margin: 35px auto 0;
+        padding: 35px;
+        background: #ffffff;
+        border: 1px solid #d4ad5b;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(60, 30, 20, 0.10);
+        text-align: left;
+    }
+
+        #bookingForm label,
+        #booking form label {
+            display: block;
+            color: #63272b;
+            font-weight: bold;
+            margin: 18px 0 7px;
+        }
+
+        #bookingForm input,
+        #bookingForm select,
+        #bookingForm textarea,
+        #booking form input,
+        #booking form select,
+        #booking form textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d9c8aa;
+            border-radius: 6px;
+            background: #fffdf8;
+            color: #321c18;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+            #bookingForm input:focus,
+            #bookingForm select:focus,
+            #bookingForm textarea:focus,
+            #booking form input:focus,
+            #booking form select:focus,
+            #booking form textarea:focus {
+                border-color: #c69b43;
+                box-shadow: 0 0 0 3px rgba(198, 155, 67, 0.15);
+            }
+
+        #bookingForm textarea,
+        #booking form textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        #bookingForm button,
+        #booking form button {
+            width: 100%;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+/* ==========================================
+   CUSTOMER ACCOUNT
+========================================== */
+
+.customer-account {
+    max-width: 650px;
+    margin: 24px auto;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #d8bd7a;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+    .customer-account input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 7px 0 14px;
+    }
+
+    .customer-account button {
+        margin: 6px 6px 6px 0;
+        cursor: pointer;
+    }
+
+#myBookingsPanel {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #d8bd7a;
+    border-radius: 12px;
+}
+
+.booking-history-item {
+    border: 1px solid #e4d5b5;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+#accountNotice {
+    white-space: pre-line;
+}
+
+/* ==========================================
+   CONTACT
+========================================== */
+
+#contact {
+    background: #f3e9d8;
+}
+
+    #contact p {
+        margin: 10px 0;
+        color: #66534a;
+    }
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: #321417;
+    color: #e6c777;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 3px solid #c69b43;
+    font-size: 14px;
+}
+
+    footer p {
+        margin: 5px 0;
+    }
+
+    footer h3 {
+        margin-bottom: 12px;
+    }
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .site-logo img {
+        width: 95px;
+        height: 95px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .services-container,
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section:not(.hero) {
+        padding: 60px 5%;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 160px;
+    }
+
+    header {
+        position: relative;
+        padding: 18px 14px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .site-logo img {
+        width: 85px;
+        height: 85px;
+    }
+
+    header h2 {
+        font-size: 19px;
+        max-width: 100%;
+    }
+
+    nav {
+        width: 100%;
+        gap: 10px 16px;
+        justify-content: center;
+    }
+
+        nav a {
+            font-size: 13px;
+        }
+
+    #languageSelector {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .hero {
+        min-height: 460px;
+        padding: 65px 20px;
+    }
+
+        .hero > p:first-child {
+            font-size: 15px;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 8vw, 36px);
+            line-height: 1.35;
+            margin: 20px 0;
+        }
+
+        .hero h3 {
+            font-size: 19px;
+        }
+
+        .hero p {
+            font-size: 14px;
+        }
+
+    .btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 13px 15px;
+        margin: 8px auto;
+    }
+
+    section:not(.hero) {
+        padding: 48px 18px;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    #about p {
+        font-size: 15px;
+    }
+
+    .services-container,
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .service-card {
+        padding: 24px 16px;
+    }
+
+    #bookingForm,
+    #booking form {
+        padding: 22px 16px;
+        margin-top: 25px;
+    }
+
+        #bookingForm input,
+        #bookingForm select,
+        #bookingForm textarea,
+        #booking form input,
+        #booking form select,
+        #booking form textarea {
+            padding: 12px;
+            font-size: 15px;
+        }
+
+    #contact p {
+        font-size: 15px;
+        overflow-wrap: break-word;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+
+    header h2 {
+        font-size: 17px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+        nav a {
+            font-size: 12px;
+        }
+
+    .hero {
+        padding: 55px 15px;
+    }
+
+        .hero h1 {
+            font-size: 26px;
+        }
+
+    section:not(.hero) {
+        padding: 40px 14px;
+    }
+
+    #bookingForm,
+    #booking form {
+        padding: 18px 12px;
+    }
+}

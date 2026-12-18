@@ -1,0 +1,578 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Status | Sri Bhoga Nanjundeshwara Swamy</title>
+
+    <meta name="description"
+          content="Check your Pooja booking status with Sri Bhoga Nanjundeshwara Swamy Pooja Services.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .status-container {
+            max-width: 650px;
+            width: 90%;
+            margin: 60px auto;
+            padding: 35px;
+            background: #fffaf0;
+            border: 1px solid #d4ad5b;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(60, 30, 20, 0.10);
+            text-align: center;
+        }
+
+            .status-container h1 {
+                color: #6a2529;
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .status-container h2 {
+                color: #481b20;
+                margin-bottom: 12px;
+            }
+
+            .status-container p {
+                color: #66534a;
+                margin-bottom: 15px;
+            }
+
+            .status-container input {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                padding: 14px;
+                margin: 20px 0;
+                border: 1px solid #d9c8aa;
+                border-radius: 6px;
+                background: #fffdf8;
+                color: #321c18;
+                font-size: 15px;
+            }
+
+                .status-container input:focus {
+                    outline: none;
+                    border-color: #c69b43;
+                    box-shadow: 0 0 0 3px rgba(198, 155, 67, 0.15);
+                }
+
+            .status-container button {
+                padding: 13px 25px;
+                background: #c69b43;
+                color: #321c18;
+                border: 1px solid #e5c16e;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+                .status-container button:hover {
+                    background: #f0d58e;
+                    transform: translateY(-2px);
+                }
+
+                .status-container button:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                    transform: none;
+                }
+
+        #bookingResult {
+            display: none;
+            margin-top: 30px;
+            padding: 22px;
+            background: #fffdf8;
+            border: 1px solid #d4ad5b;
+            border-radius: 8px;
+            text-align: left;
+            color: #321c18;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+            #bookingResult h3 {
+                color: #6a2529;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+
+        .booking-status {
+            display: inline-block;
+            padding: 3px 12px;
+            background: #f3e9d8;
+            color: #6a2529;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 25px;
+            color: #6a2529;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+            .back-home:hover {
+                color: #c69b43;
+            }
+
+        @media (max-width: 600px) {
+            .status-container {
+                margin: 35px auto;
+                padding: 22px 16px;
+            }
+
+                .status-container h1 {
+                    font-size: 23px;
+                }
+
+            #bookingResult {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h2>ॐ Sri Bhoga Nanjundeshwara Swamy</h2>
+
+        <nav>
+            <a href="index.html#home" data-i18n="home">Home</a>
+            <a href="index.html#about" data-i18n="about">About</a>
+            <a href="index.html#services" data-i18n="services">Services</a>
+            <a href="index.html#booking" data-i18n="book">Book Pooja</a>
+            <a href="booking-status.html" data-i18n="status">Booking Status</a>
+            <a href="index.html#contact" data-i18n="contact">Contact</a>
+        </nav>
+
+        <select id="languageSelector" onchange="setLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <div class="status-container">
+
+            <h1>ॐ Sri Bhoga Nanjundeshwara Swamy</h1>
+
+            <h2 id="pageTitle">
+                Check Your Booking Status
+            </h2>
+
+            <p id="pageDescription">
+                Enter your Booking ID below to view your pooja booking details.
+            </p>
+
+            <form id="statusForm" onsubmit="checkBookingStatus(event)">
+
+                <input type="text"
+                       id="bookingId"
+                       placeholder="Enter your Booking ID"
+                       autocomplete="off"
+                       required>
+
+                <button type="submit" id="checkButton">
+                    Check Status
+                </button>
+
+            </form>
+
+            <div id="bookingResult" aria-live="polite"></div>
+
+            <a href="index.html" class="back-home" id="backHome">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © <span id="currentYear"></span>
+            Sri Bhoga Nanjundeshwara Swamy Pooja Services.
+        </p>
+
+        <p id="rightsText">All Rights Reserved.</p>
+
+        <p>Designed by Shrayank Sharma</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const BOOKING_API_URL =
+            "http://127.0.0.1:8000/api/bookings/details/";
+
+
+        // LANGUAGE TRANSLATIONS
+
+        const translations = {
+
+            en: {
+                home: "Home",
+                about: "About",
+                services: "Services",
+                book: "Book Pooja",
+                status: "Booking Status",
+                contact: "Contact",
+
+                pageTitle: "Check Your Booking Status",
+                pageDescription: "Enter your Booking ID below to view your pooja booking details.",
+
+                placeholder: "Enter your Booking ID",
+                checkButton: "Check Status",
+                checking: "Checking...",
+
+                bookingDetails: "Booking Details",
+                bookingId: "Booking ID",
+                service: "Pooja Service",
+                date: "Date",
+                statusLabel: "Status",
+
+                pending: "Pending",
+                confirmed: "Confirmed",
+                rejected: "Rejected",
+                completed: "Completed",
+                cancelled: "Cancelled",
+
+                emptyId: "Please enter your Booking ID.",
+                notFound: "Booking not found. Please check your Booking ID.",
+                serverError: "Unable to connect to the server. Please try again.",
+
+                checkingMessage: "Checking your booking details...",
+                backHome: "← Back to Home",
+                rights: "All Rights Reserved."
+            },
+
+
+            te: {
+                home: "హోమ్",
+                about: "మా గురించి",
+                services: "సేవలు",
+                book: "పూజ బుక్ చేయండి",
+                status: "బుకింగ్ స్థితి",
+                contact: "సంప్రదించండి",
+
+                pageTitle: "మీ బుకింగ్ స్థితిని తెలుసుకోండి",
+                pageDescription: "మీ పూజ బుకింగ్ వివరాలను చూడటానికి Booking ID నమోదు చేయండి.",
+
+                placeholder: "మీ Booking ID నమోదు చేయండి",
+                checkButton: "స్థితిని చూడండి",
+                checking: "చూస్తున్నాము...",
+
+                bookingDetails: "బుకింగ్ వివరాలు",
+                bookingId: "బుకింగ్ ID",
+                service: "పూజ సేవ",
+                date: "తేదీ",
+                statusLabel: "స్థితి",
+
+                pending: "పెండింగ్",
+                confirmed: "నిర్ధారించబడింది",
+                rejected: "తిరస్కరించబడింది",
+                completed: "పూర్తయింది",
+                cancelled: "రద్దు చేయబడింది",
+
+                emptyId: "దయచేసి మీ Booking ID నమోదు చేయండి.",
+                notFound: "బుకింగ్ కనుగొనబడలేదు. మీ Booking ID తనిఖీ చేయండి.",
+                serverError: "సర్వర్‌తో కనెక్షన్ సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.",
+
+                checkingMessage: "మీ బుకింగ్ వివరాలను చూస్తున్నాము...",
+                backHome: "← హోమ్‌కు తిరిగి వెళ్లండి",
+                rights: "అన్ని హక్కులు ప్రత్యేకించబడ్డాయి."
+            },
+
+
+            kn: {
+                home: "ಮುಖಪುಟ",
+                about: "ನಮ್ಮ ಬಗ್ಗೆ",
+                services: "ಸೇವೆಗಳು",
+                book: "ಪೂಜೆ ಬುಕ್ ಮಾಡಿ",
+                status: "ಬುಕಿಂಗ್ ಸ್ಥಿತಿ",
+                contact: "ಸಂಪರ್ಕಿಸಿ",
+
+                pageTitle: "ನಿಮ್ಮ ಬುಕಿಂಗ್ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+                pageDescription: "ನಿಮ್ಮ ಪೂಜೆಯ ಬುಕಿಂಗ್ ವಿವರಗಳನ್ನು ನೋಡಲು Booking ID ನಮೂದಿಸಿ.",
+
+                placeholder: "ನಿಮ್ಮ Booking ID ನಮೂದಿಸಿ",
+                checkButton: "ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ",
+                checking: "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+
+                bookingDetails: "ಬುಕಿಂಗ್ ವಿವರಗಳು",
+                bookingId: "ಬುಕಿಂಗ್ ID",
+                service: "ಪೂಜೆಯ ಸೇವೆ",
+                date: "ದಿನಾಂಕ",
+                statusLabel: "ಸ್ಥಿತಿ",
+
+                pending: "ಬಾಕಿಯಿದೆ",
+                confirmed: "ದೃಢೀಕರಿಸಲಾಗಿದೆ",
+                rejected: "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
+                completed: "ಪೂರ್ಣಗೊಂಡಿದೆ",
+                cancelled: "ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ",
+
+                emptyId: "ದಯವಿಟ್ಟು ನಿಮ್ಮ Booking ID ನಮೂದಿಸಿ.",
+                notFound: "ಬುಕಿಂಗ್ ಕಂಡುಬಂದಿಲ್ಲ. ನಿಮ್ಮ Booking ID ಪರಿಶೀಲಿಸಿ.",
+                serverError: "ಸರ್ವರ್ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+
+                checkingMessage: "ನಿಮ್ಮ ಬುಕಿಂಗ್ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+                backHome: "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+                rights: "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
+            }
+
+        };
+
+
+        let currentLanguage = "en";
+
+
+        // PAGE LOAD
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+            const savedLanguage =
+                localStorage.getItem("websiteLanguage") || "en";
+
+            document.getElementById("languageSelector").value =
+                savedLanguage;
+
+            setLanguage(savedLanguage);
+
+        });
+
+
+        // CHANGE LANGUAGE
+
+        function setLanguage(language) {
+
+            if (!translations[language]) {
+                language = "en";
+            }
+
+            currentLanguage = language;
+
+            localStorage.setItem("websiteLanguage", language);
+
+            const t = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+
+                const key = element.getAttribute("data-i18n");
+
+                if (t[key]) {
+                    element.textContent = t[key];
+                }
+
+            });
+
+            document.getElementById("pageTitle").textContent =
+                t.pageTitle;
+
+            document.getElementById("pageDescription").textContent =
+                t.pageDescription;
+
+            document.getElementById("bookingId").placeholder =
+                t.placeholder;
+
+            document.getElementById("backHome").textContent =
+                t.backHome;
+
+            document.getElementById("rightsText").textContent =
+                t.rights;
+
+            const result =
+                document.getElementById("bookingResult");
+
+            if (result.dataset.booking) {
+
+                const booking = JSON.parse(result.dataset.booking);
+
+                displayBooking(booking);
+
+            }
+
+            document.getElementById("checkButton").textContent =
+                t.checkButton;
+
+        }
+
+
+        // SAFE HTML
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+
+        }
+
+
+        // DISPLAY BOOKING DETAILS
+
+        function displayBooking(data) {
+
+            const t = translations[currentLanguage];
+
+            const statusKey = String(data.status || "").toLowerCase();
+
+            const translatedStatus =
+                t[statusKey] || data.status;
+
+            const result =
+                document.getElementById("bookingResult");
+
+            result.style.display = "block";
+
+            result.innerHTML = `
+
+                    <h3>${t.bookingDetails}</h3>
+
+                    <p>
+                        <strong>${t.bookingId}:</strong>
+                        ${escapeHTML(data.booking_id)}
+                    </p>
+
+                    <p>
+                        <strong>${t.service}:</strong>
+                        ${escapeHTML(data.pooja_service)}
+                    </p>
+
+                    <p>
+                        <strong>${t.date}:</strong>
+                        ${escapeHTML(data.pooja_date)}
+                    </p>
+
+                    <p>
+                        <strong>${t.statusLabel}:</strong>
+
+                        <span class="booking-status">
+                            ${escapeHTML(translatedStatus)}
+                        </span>
+                    </p>
+
+                `;
+
+        }
+
+
+        // CHECK BOOKING STATUS
+
+        async function checkBookingStatus(event) {
+
+            event.preventDefault();
+
+            const bookingId =
+                document.getElementById("bookingId").value.trim();
+
+            const result =
+                document.getElementById("bookingResult");
+
+            const button =
+                document.getElementById("checkButton");
+
+            const t = translations[currentLanguage];
+
+
+            if (!bookingId) {
+
+                result.style.display = "block";
+                result.textContent = t.emptyId;
+
+                return;
+
+            }
+
+
+            button.disabled = true;
+            button.textContent = t.checking;
+
+            result.style.display = "block";
+            result.textContent = t.checkingMessage;
+
+            delete result.dataset.booking;
+
+
+            try {
+
+                const response = await fetch(
+                    BOOKING_API_URL +
+                    encodeURIComponent(bookingId) +
+                    "/"
+                );
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    result.textContent = t.notFound;
+
+                    return;
+
+                }
+
+
+                // Save only the privacy-safe response for language switching
+
+                result.dataset.booking = JSON.stringify(data);
+
+                displayBooking(data);
+
+
+            } catch (error) {
+
+                console.error("Booking status error:", error);
+
+                result.textContent = t.serverError;
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent =
+                    translations[currentLanguage].checkButton;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

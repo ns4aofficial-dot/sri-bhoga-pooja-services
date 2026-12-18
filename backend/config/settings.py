@@ -219,7 +219,6 @@ REST_FRAMEWORK = {
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG
 
-# Production: configure trusted frontend origins
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
@@ -227,6 +226,12 @@ CORS_ALLOWED_ORIGINS = [
         ""
     ).split(",")
     if origin.strip()
+]
+
+# Android WebView file-based requests may send Origin: null.
+# Temporary compatibility setting; see security note below.
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^null$",
 ]
 
 
