@@ -1,16 +1,20 @@
-﻿
-const WHATSAPP_NUMBER = "919148027836";
+﻿const WHATSAPP_NUMBER = "919148027836";
+
+// Android Emulator backend address.
+// 10.0.2.2 points from the Android Emulator to the Windows host computer.
+// This is for emulator testing only; a real phone/production APK needs a public HTTPS backend URL.
+const BACKEND_BASE_URL = "http://10.0.2.2:8000";
 
 const BOOKING_API_URL =
-    "http://127.0.0.1:8000/api/bookings/create/";
+    BACKEND_BASE_URL + "/api/bookings/create/";
 
 const BOOKING_STATUS_PAGE = "booking-status.html";
 
 const CUSTOMER_API_BASE =
-    "http://127.0.0.1:8000/api/users/";
+    BACKEND_BASE_URL + "/api/users/";
 
 const MY_BOOKINGS_API_URL =
-    "http://127.0.0.1:8000/api/bookings/my-bookings/";
+    BACKEND_BASE_URL + "/api/bookings/my-bookings/";
 
 const CUSTOMER_TOKEN_KEY = "poojaCustomerToken";
 
