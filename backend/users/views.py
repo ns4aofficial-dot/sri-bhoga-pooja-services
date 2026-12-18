@@ -1,4 +1,6 @@
 
+import logging
+
 from django.contrib.auth import authenticate
 from rest_framework import generics, status
 from rest_framework.authentication import TokenAuthentication
@@ -10,6 +12,9 @@ from rest_framework.views import APIView
 from .serializers import CustomerRegistrationSerializer
 
 
+logger = logging.getLogger(__name__)
+
+
 class CustomerRegistrationView(generics.CreateAPIView):
     serializer_class = CustomerRegistrationSerializer
     permission_classes = [AllowAny]
@@ -19,15 +24,13 @@ class CustomerRegistrationView(generics.CreateAPIView):
             return super().create(request, *args, **kwargs)
 
         except Exception:
-            import traceback
-
-            print("========== REGISTRATION ERROR ==========")
-            traceback.print_exc()
-            print("========================================")
+            logger.exception(
+                "CUSTOMER REGISTRATION FAILED"
+            )
 
             return Response(
                 {
-                    "error": "Registration failed. Please check server logs."
+                    "error": "Registration failed. Please contact support."
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
