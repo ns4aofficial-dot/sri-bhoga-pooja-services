@@ -1,4 +1,6 @@
 
+import logging
+
 from django.contrib.auth import authenticate
 from rest_framework import generics, status
 from rest_framework.authentication import TokenAuthentication
@@ -10,21 +12,40 @@ from rest_framework.views import APIView
 from .serializers import CustomerRegistrationSerializer
 
 
+logger = logging.getLogger(__name__)
+
+
 class CustomerRegistrationView(generics.CreateAPIView):
     serializer_class = CustomerRegistrationSerializer
     permission_classes = [AllowAny]
+
+    def create(self, request, *args, **kwargs):
+        try:
+            return super().create(request, *args, **kwargs)
+
+        except Exception:
+            logger.exception(
+                "CUSTOMER REGISTRATION FAILED"
+            )
+
+            return Response(
+                {
+                    "error": "Registration failed. Please contact support."
+                },
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
 
 
 class CustomerLoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        phone = request.data.get('phone', '').strip()
-        password = request.data.get('password', '')
+        phone = request.data.get("phone", "").strip()
+        password = request.data.get("password", "")
 
         if not phone or not password:
             return Response(
-                {'error': 'Phone number and password are required.'},
+                {"error": "Phone number and password are required."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -36,20 +57,20 @@ class CustomerLoginView(APIView):
 
         if customer is None or not customer.is_active:
             return Response(
-                {'error': 'Invalid phone number or password.'},
+                {"error": "Invalid phone number or password."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         token, created = Token.objects.get_or_create(user=customer)
 
         return Response({
-            'message': 'Login successful.',
-            'token': token.key,
-            'customer': {
-                'id': customer.id,
-                'name': customer.first_name,
-                'phone': customer.username,
-                'email': customer.email,
+            "message": "Login successful.",
+            "token": token.key,
+            "customer": {
+                "id": customer.id,
+                "name": customer.first_name,
+                "phone": customer.username,
+                "email": customer.email,
             }
         })
 
@@ -62,10 +83,10 @@ class CustomerProfileView(APIView):
         customer = request.user
 
         return Response({
-            'id': customer.id,
-            'name': customer.first_name,
-            'phone': customer.username,
-            'email': customer.email,
+            "id": customer.id,
+            "name": customer.first_name,
+            "phone": customer.username,
+            "email": customer.email,
         })
 
 
@@ -77,5 +98,5 @@ class CustomerLogoutView(APIView):
         Token.objects.filter(user=request.user).delete()
 
         return Response({
-            'message': 'Logout successful.'
+            "message": "Logout successful."
         })

@@ -21,7 +21,6 @@ class PoojaBooking(models.Model):
     )
 
     # Link booking to registered customer
-    # Nullable to preserve existing bookings
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -32,15 +31,37 @@ class PoojaBooking(models.Model):
 
     customer_name = models.CharField(max_length=150)
     customer_phone = models.CharField(max_length=15)
-    customer_email = models.EmailField(blank=True, null=True)
+    customer_email = models.EmailField(
+        blank=True,
+        null=True
+    )
 
+    # Main pooja service
     pooja_service = models.CharField(max_length=150)
 
+    # Optional package details
+    package_name = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True
+    )
+
+    package_price = models.PositiveIntegerField(
+        blank=True,
+        null=True
+    )
+
     pooja_date = models.DateField()
-    pooja_time = models.TimeField(blank=True, null=True)
+    pooja_time = models.TimeField(
+        blank=True,
+        null=True
+    )
 
     customer_address = models.TextField()
-    requirements = models.TextField(blank=True, null=True)
+    requirements = models.TextField(
+        blank=True,
+        null=True
+    )
 
     status = models.CharField(
         max_length=20,

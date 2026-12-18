@@ -1,59 +1,52 @@
-
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
 
 class CustomerRegistrationSerializer(serializers.ModelSerializer):
 
-    phone = serializers.CharField(write_only=True)
+    phone = serializers.CharField(max_length=15, write_only=True)
     password = serializers.CharField(
         write_only=True,
-        min_length=8,
-        trim_whitespace=False
+        required=True,
+        min_length=6
     )
 
     class Meta:
         model = User
         fields = [
-            'id',
-            'first_name',
-            'email',
-            'phone',
-            'password',
+            "id",
+            "first_name",
+            "email",
+            "phone",
+            "password"
         ]
-        read_only_fields = ['id']
-
-    def validate_first_name(self, value):
-        value = value.strip()
-
-        if not value:
-            raise serializers.ValidationError("Name is required.")
-
-        return value
+        read_only_fields = ["id"]
 
     def validate_phone(self, value):
         value = value.strip()
 
-        if not value.isdigit() or len(value) != 10:
-            raise serializers.ValidationError(
-                "Enter a valid 10-digit mobile number."
-            )
-
         if User.objects.filter(username=value).exists():
             raise serializers.ValidationError(
-                "This mobile number is already registered."
+                "This phone number is already registered."
             )
 
         return value
 
     def create(self, validated_data):
-        phone = validated_data.pop('phone')
-        password = validated_data.pop('password')
+        password = validated_data.pop("password")
+        phone = validated_data.pop("phone")
 
-        customer = User.objects.create_user(
+        user = User.objects.create_user(
             username=phone,
             password=password,
-            **validated_data
+            first_name=validated_data.get("first_name", ""),
+            email=validated_data.get("email", "")
         )
 
-        return customer
+        return user
+
+
+class CustomerLoginSerializer(serializers.Serializer):
+
+    phone = serializers.CharField(max_length=15)
+    password = serializers.CharField(write_only=True)

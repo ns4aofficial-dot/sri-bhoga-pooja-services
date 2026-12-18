@@ -8,18 +8,34 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY
+
+# --------------------------------------------------
+# SECURITY SETTINGS
+# --------------------------------------------------
+
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
-    "local-development-only-change-before-production"
+    "django-insecure-local-development-key-only"
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG",
+    "True"
+).lower() == "true"
 
-if not DEBUG and SECRET_KEY == "local-development-only-change-before-production":
-    raise ValueError("Set DJANGO_SECRET_KEY in Render Environment.")
+if not DEBUG and (
+    not os.environ.get("DJANGO_SECRET_KEY")
+    or SECRET_KEY == "django-insecure-local-development-key-only"
+):
+    raise ValueError(
+        "Set a secure DJANGO_SECRET_KEY in Render Environment."
+    )
 
+
+# --------------------------------------------------
 # ALLOWED HOSTS
+# --------------------------------------------------
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
@@ -29,7 +45,11 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+
+# --------------------------------------------------
 # APPLICATIONS
+# --------------------------------------------------
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -46,9 +66,14 @@ INSTALLED_APPS = [
     "users",
 ]
 
+
+# --------------------------------------------------
 # MIDDLEWARE
+# --------------------------------------------------
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -58,9 +83,18 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
+# --------------------------------------------------
+# URL CONFIGURATION
+# --------------------------------------------------
+
 ROOT_URLCONF = "config.urls"
 
+
+# --------------------------------------------------
 # TEMPLATES
+# --------------------------------------------------
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -76,9 +110,14 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = "config.wsgi.application"
 
+
+# --------------------------------------------------
 # DATABASE
+# --------------------------------------------------
+
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 if DATABASE_URL:
@@ -99,7 +138,11 @@ else:
         }
     }
 
+
+# --------------------------------------------------
 # PASSWORD VALIDATION
+# --------------------------------------------------
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -115,21 +158,51 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+# --------------------------------------------------
 # INTERNATIONALIZATION
+# --------------------------------------------------
+
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
+
 USE_I18N = True
+
 USE_TZ = True
 
+
+# --------------------------------------------------
 # STATIC FILES
+# --------------------------------------------------
+
 STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
+# --------------------------------------------------
 # MEDIA FILES
+# --------------------------------------------------
+
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
+
+# --------------------------------------------------
 # REST FRAMEWORK
+# --------------------------------------------------
+
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.AllowAny",
@@ -139,10 +212,28 @@ REST_FRAMEWORK = {
     ],
 }
 
-# CORS
-CORS_ALLOW_ALL_ORIGINS = True
 
+# --------------------------------------------------
+# CORS
+# --------------------------------------------------
+
+CORS_ALLOW_ALL_ORIGINS = DEBUG
+
+# Production: configure trusted frontend origins
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "DJANGO_CORS_ALLOWED_ORIGINS",
+        ""
+    ).split(",")
+    if origin.strip()
+]
+
+
+# --------------------------------------------------
 # CSRF
+# --------------------------------------------------
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
@@ -152,14 +243,31 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
+
+# --------------------------------------------------
 # PRODUCTION SECURITY
+# --------------------------------------------------
+
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
+
     SECURE_SSL_REDIRECT = True
+
     SESSION_COOKIE_SECURE = True
+
     CSRF_COOKIE_SECURE = True
+
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
     X_FRAME_OPTIONS = "DENY"
 
+
+# --------------------------------------------------
 # DEFAULT PRIMARY KEY
+# --------------------------------------------------
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

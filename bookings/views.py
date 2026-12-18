@@ -1,6 +1,6 @@
 
 from rest_framework import generics, status
-from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -66,12 +66,16 @@ class PoojaBookingStatusUpdateView(APIView):
         }, status=status.HTTP_200_OK)
 
 
-# 4. Get Booking Details - Public, Limited Information
+# 4. Get Booking Details - Own Booking Only
 class PoojaBookingDetailView(generics.RetrieveAPIView):
-    queryset = PoojaBooking.objects.all()
     serializer_class = PoojaBookingSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
     lookup_field = 'booking_id'
+
+    def get_queryset(self):
+        return PoojaBooking.objects.filter(
+            customer=self.request.user
+        )
 
     def retrieve(self, request, *args, **kwargs):
         booking = self.get_object()
@@ -80,7 +84,9 @@ class PoojaBookingDetailView(generics.RetrieveAPIView):
             "booking_id": str(booking.booking_id),
             "pooja_service": booking.pooja_service,
             "pooja_date": booking.pooja_date,
+            "pooja_time": booking.pooja_time,
             "status": booking.status,
+            "created_at": booking.created_at,
         })
 
 
