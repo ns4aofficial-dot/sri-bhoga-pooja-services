@@ -228,11 +228,11 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
-# Android WebView file-based requests may send Origin: null.
-# Temporary compatibility setting; see security note below.
-CORS_ALLOWED_ORIGIN_REGEXES = [
-    r"^null$",
-]
+# Android WebView AssetLoader HTTPS origin
+ANDROID_WEBVIEW_ORIGIN = "https://appassets.androidplatform.net"
+
+if ANDROID_WEBVIEW_ORIGIN not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append(ANDROID_WEBVIEW_ORIGIN)
 
 
 # --------------------------------------------------
